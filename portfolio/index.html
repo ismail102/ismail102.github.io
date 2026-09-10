@@ -32,8 +32,9 @@
     .list-group-item .badge { font-family: var(--font-mono); font-size: 9.5px; font-weight: 500; letter-spacing: .04em;
       background: var(--surface-3) !important; color: var(--ink-light) !important; padding: 3px 7px; border-radius: 999px; margin: 0 4px 4px 0; display: inline-block; }
     .carousel { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); }
-    .carousel-item { min-height: 380px; display: flex; align-items: center; justify-content: center; background: var(--surface); }
-    .slider-img { max-height: 460px; width: auto !important; object-fit: contain; }
+    .carousel-item { min-height: 380px; background: var(--surface); }
+    .carousel-item.active { display: flex; align-items: center; justify-content: center; }
+    .slider-img { max-height: 460px; width: auto !important; object-fit: contain; margin: 0 auto; }
     .carousel-control-prev-icon, .carousel-control-next-icon { filter: invert(1); }
 
     /* seeking-positions paragraph */
@@ -419,7 +420,7 @@
     <section class="block">
       <div class="section-label">Research Figures &amp; Gallery</div>
       <div class="show-wrap">
-        <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+        <div id="carouselExampleControls" class="carousel slide">
           <div class="carousel-inner" id="carousel-container"></div>
           <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
           <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>

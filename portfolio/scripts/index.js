@@ -1,4 +1,6 @@
 const images = [
+    "../images/figures/29.png",
+    "../images/figures/28.png",
     "../images/figures/27.png",
     "../images/figures/26.png",
     "../images/figures/25.png",
@@ -42,6 +44,54 @@ const achievements = [
 // data.js
 const publicationsData = [
     {
+        id: "W",
+        title: "SkillVetBench: LLM-as-Judge for Multi-Dimensional Security Risk Evaluation in Open-Source LLM Agent Skills",
+        link: "https://arxiv.org/abs/2606.15899",
+        publisher: "arXiv",
+        conf: "arXiv",
+        year: 2026
+    },
+    {
+        id: "W",
+        title: "Benchmarking Security Risk Detection and Verification in Open Agentic Skill Ecosystems",
+        link: "https://arxiv.org/abs/2606.00925",
+        publisher: "arXiv",
+        conf: "arXiv",
+        year: 2026
+    },
+    {
+        id: "W",
+        title: "The Art of the Jailbreak: Formulating Jailbreak Attacks for LLM Security Beyond Binary Scoring",
+        link: "https://arxiv.org/abs/2605.09225",
+        publisher: "arXiv",
+        conf: "arXiv",
+        year: 2026
+    },
+    {
+        id: "C",
+        title: "Agent-Fence: Mapping Security Vulnerabilities Across Deep Research Agents",
+        link: "https://arxiv.org/abs/2602.07652",
+        publisher: "arXiv",
+        conf: "AAAI 2026",
+        year: 2026
+    },
+    {
+        id: "C",
+        title: "When Safety Geometry Collapses: Fine-Tuning Vulnerabilities in Agentic Guard Models",
+        link: "https://arxiv.org/abs/2605.02914",
+        publisher: "arXiv",
+        conf: "AAAI 2026",
+        year: 2026
+    },
+    {
+        id: "C",
+        title: "Semantic Intent Fragmentation: A Single-Shot Compositional Attack on Multi-Agent AI Pipelines",
+        link: "https://arxiv.org/abs/2604.08608",
+        publisher: "arXiv",
+        conf: "AAAI 2026",
+        year: 2026
+    },
+    {
         id: "C",
         title: "AI-in-the-Loop: Privacy Preserving Real-Time Scam Detection and Conversational Scambaiting by Leveraging LLMs and Federated Learning",
         link: "https://arxiv.org/pdf/2509.05362",
@@ -51,18 +101,18 @@ const publicationsData = [
     },
     {
         id: "C",
-        title: "Comprehensive Privacy Risk Assessment in Social Networks Using User Attributes Social Graphs and Text Analysis",
-        link: "https://dl.acm.org/doi/full/10.1145/3720553.3746686",
-        publisher: "ACM",
-        conf: "Hypertext 2025",
-        year: 2025
-    },
-    {
-        id: "C",
         title: "LAMDA: A Longitudinal Android Malware Benchmark for Concept Drift Analysis",
         link: "https://arxiv.org/abs/2505.18551",
         publisher: "arXiv",
         conf: "ICLR 2026",
+        year: 2025
+    },
+    {
+        id: "C",
+        title: "Comprehensive Privacy Risk Assessment in Social Networks Using User Attributes Social Graphs and Text Analysis",
+        link: "https://dl.acm.org/doi/full/10.1145/3720553.3746686",
+        publisher: "ACM",
+        conf: "Hypertext 2025",
         year: 2025
     },
     {
@@ -355,6 +405,10 @@ function createSlider() {
     
     div.appendChild(img);
     carouselContainer.appendChild(div);
+  });
+
+  new bootstrap.Carousel(document.getElementById("carouselExampleControls"), {
+    ride: "carousel"
   });
 }
 
