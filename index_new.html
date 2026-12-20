@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ismail Hossain — PhD Researcher in AI, Large Language Models, and Trustworthy Intelligence">
+    <meta name="author" content="Ismail Hossain">
+    <title>Ismail Hossain — Researcher Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400;1,6..72,500&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style/profile.css">
+
+    <style>
+        /* Override profile.css to align with the new design token system */
+        .profile-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: none;
+        }
+        .profile-name {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--ink);
+        }
+        .profile-title { color: var(--ink-light); font-size: 0.875rem; font-weight: 400; }
+        .profile-email { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-dim); }
+        .profile-affiliation { font-size: 0.875rem; color: var(--ink-light); }
+        .profile-affiliation .lab-link { color: var(--accent-dim); }
+        .profile-img { border-color: var(--border); }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ink:        #0f172a;
+            --ink-light:  #475569;
+            --ink-faint:  #94a3b8;
+            --accent:     #3730a3;
+            --accent-dim: #4f46e5;
+            --surface:    #ffffff;
+            --surface-2:  #f8fafc;
+            --surface-3:  #f1f5f9;
+            --border:     #e2e8f0;
+            --border-2:   #cbd5e1;
+
+            --font-serif:  'Newsreader', Georgia, serif;
+            --font-sans:   'Geist', 'Inter', system-ui, sans-serif;
+            --font-mono:   'JetBrains Mono', 'Fira Code', monospace;
+
+            --radius:   8px;
+            --radius-lg: 14px;
+            --max-w:    1100px;
+            --nav-h:    62px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--surface);
+            color: var(--ink);
+            line-height: 1.65;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ─── NAV ─────────────────────────────────── */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--nav-h);
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar {
+            max-width: var(--max-w);
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--ink);
+            text-decoration: none;
+            letter-spacing: -0.01em;
+        }
+        .logo span {
+            color: var(--accent-dim);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1.75rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--ink-light);
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            transition: color 0.2s;
+        }
+
+        .nav-menu a:hover { color: var(--accent-dim); }
+
+        /* ─── CONTAINER ───────────────────────────── */
+        .container {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section { padding: 5rem 2rem; }
+
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-dim);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+            font-weight: 500;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-sub {
+            color: var(--ink-light);
+            font-size: 0.95rem;
+            max-width: 560px;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+        }
+
+        .section-header.centered {
+            text-align: center;
+        }
+        .section-header.centered .section-sub {
+            margin: 0 auto;
+        }
+
+        /* ─── HERO ────────────────────────────────── */
+        .hero {
+            margin-top: var(--nav-h);
+            min-height: calc(100vh - var(--nav-h));
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            padding: 4rem 2rem 5rem;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 60% 50% at 80% 50%, rgba(79,70,229,0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-dim);
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-name {
+            font-family: var(--font-serif);
+            font-size: clamp(2.75rem, 6vw, 4.5rem);
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            line-height: 1.08;
+            color: var(--ink);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--ink-light);
+            line-height: 1.75;
+            max-width: 520px;
+            margin-bottom: 2.25rem;
+        }
+
+        .hero-links {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.65rem 1.35rem;
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.18s ease;
+            font-family: var(--font-sans);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--accent-dim);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(55,48,163,0.25);
+        }
+
+        .btn-ghost {
+            background: var(--surface-3);
+            color: var(--ink);
+            border: 1px solid var(--border-2);
+        }
+        .btn-ghost:hover {
+            background: var(--border);
+        }
+
+        .hero-photo-wrap {
+            width: 200px;
+            height: 200px;
+            flex-shrink: 0;
+        }
+
+        .hero-photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--border);
+        }
+
+        /* ─── STATS BAR ────────────────────────────── */
+        .stats-bar {
+            background: var(--ink);
+            color: #fff;
+            padding: 0;
+        }
+
+        .stats-bar .container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .stat-cell {
+            padding: 2rem 1.5rem;
+            border-right: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+        }
+        .stat-cell:last-child { border-right: none; }
+
+        .stat-num {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            font-weight: 400;
+            display: block;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .stat-lbl {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-family: var(--font-mono);
+        }
+
+        /* ─── ABOUT ────────────────────────────────── */
+        .about { background: var(--surface-2); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .about-card img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-card-body {
+            padding: 1.5rem 1.25rem;
+        }
+
+        .about-card-name {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .about-card-title {
+            font-size: 0.85rem;
+            color: var(--ink-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .about-card-email {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--accent-dim);
+            margin-bottom: 1rem;
+        }
+
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .social-row a {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            color: var(--ink-light);
+            text-decoration: none;
+            transition: all 0.18s;
+        }
+        .social-row a:hover {
+            border-color: var(--accent-dim);
+            color: var(--accent-dim);
+            background: rgba(79,70,229,0.06);
+        }
+        .social-row img {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+        }
+
+        .about-text h2 {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.25rem;
+            color: var(--ink);
+        }
+
+        .about-text p {
+            color: var(--ink-light);
+            font-size: 0.975rem;
+            line-height: 1.8;
+            margin-bottom: 1.25rem;
+        }
+
+        .about-text p strong { color: var(--ink); }
+
+        .info-tiles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-top: 1.75rem;
+        }
+
+        .info-tile {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1rem 1.125rem;
+        }
+
+        .info-tile-label {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+            margin-bottom: 0.35rem;
+        }
+
+        .info-tile-value {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        /* ─── EXPERTISE ────────────────────────────── */
+        .expertise { background: var(--surface); }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .card-exp {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            background: var(--surface);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .card-exp:hover {
+            border-color: var(--accent-dim);
+            box-shadow: 0 4px 24px rgba(55,48,163,0.08);
+        }
+
+        .card-exp-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(79,70,229,0.08);
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            font-size: 1.1rem;
+            color: var(--accent-dim);
+            margin-bottom: 1rem;
+        }
+
+        .card-exp h3 {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--ink);
+        }
+
+        .card-exp p {
+            font-size: 0.875rem;
+            color: var(--ink-light);
+            line-height: 1.65;
+        }
+
+        /* ─── PUBLICATIONS ─────────────────────────── */
+        .publications { background: var(--surface-2); }
+
+        .pub-controls {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 220px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--border-2);
+            border-radius: var(--radius);
+            font-size: 0.9rem;
+            font-family: var(--font-sans);
+            color: var(--ink);
+            background: var(--surface);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-dim);
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+        }
+
+        .search-info {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--ink-faint);
+            white-space: nowrap;
+        }
+
+        #loader {
+            padding: 3rem;
+            text-align: center;
+            color: var(--ink-light);
+            font-size: 0.9rem;
+        }
+
+        .spinner {
+            width: 28px;
+            height: 28px;
+            border: 2px solid var(--border-2);
+            border-top-color: var(--accent-dim);
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        #loader.hidden { display: none; }
+
+        /* Publications from filterPubs() render year-sections with ol */
+        #pubContainer {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .year-section h2 {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-dim);
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .year-section ol {
+            padding-left: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .year-section li {
+            font-size: 0.925rem;
+            color: var(--ink-light);
+            line-height: 1.65;
+        }
+
+        .year-section li b { color: var(--ink); font-weight: 500; }
+
+        .year-section li a {
+            color: var(--accent-dim);
+            text-decoration: none;
+        }
+        .year-section li a:hover { text-decoration: underline; }
+
+        /* ─── RESEARCH DOMAINS ─────────────────────── */
+        .research-domains { background: var(--surface); }
+
+        .domain-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .domain-item {
+            background: var(--surface);
+            padding: 1.75rem 2rem;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.18s;
+        }
+
+        .domain-item:last-child { border-bottom: none; }
+        .domain-item:hover { background: var(--surface-2); }
+
+        .domain-title {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .domain-title i {
+            color: var(--accent-dim);
+            font-size: 0.95rem;
+        }
+
+        .domain-body {
+            font-size: 0.9rem;
+            color: var(--ink-light);
+            line-height: 1.75;
+        }
+
+        /* ─── PRESENTATION ─────────────────────────── */
+        .presentation { background: var(--surface-2); }
+
+        .presentation-wrap {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        #slideshow-img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            background: var(--surface-3);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .slide-controls {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.75rem;
+        }
+
+        .btn-control {
+            padding: 0.5rem 1.1rem;
+            background: var(--surface);
+            border: 1px solid var(--border-2);
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-family: var(--font-sans);
+            font-weight: 500;
+            color: var(--ink);
+            transition: all 0.18s;
+        }
+
+        .btn-control:hover, .btn-control.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .slide-counter {
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--ink-faint);
+        }
+
+        /* ─── GALLERY ──────────────────────────────── */
+        .gallery { background: var(--surface); }
+
+        .gallery-wrap {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .carousel {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .carousel-item { min-height: 420px; }
+
+        /* ─── CONFERENCES ──────────────────────────── */
+        .conferences { background: var(--surface-2); }
+
+        .table-wrap {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        table thead {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        table th {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            font-weight: 500;
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-family: var(--font-mono);
+        }
+
+        table td {
+            padding: 0.9rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--ink-light);
+        }
+
+        table td a {
+            color: var(--ink);
+            font-weight: 500;
+            text-decoration: none;
+        }
+        table td a:hover { color: var(--accent-dim); }
+
+        table tbody tr:hover { background: var(--surface-3); }
+        table tbody tr:last-child td { border-bottom: none; }
+
+        /* ─── FOOTER ───────────────────────────────── */
+        footer {
+            background: var(--ink);
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.85rem;
+        }
+
+        footer strong { color: rgba(255,255,255,0.85); }
+
+        /* ─── RESPONSIVE ───────────────────────────── */
+        @media (max-width: 900px) {
+            .hero-inner { grid-template-columns: 1fr; }
+            .hero-photo-wrap { display: none; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-card { max-width: 280px; }
+            .stats-bar .container { grid-template-columns: repeat(2, 1fr); }
+            .stat-cell:nth-child(2) { border-right: none; }
+            .stat-cell:nth-child(3) { border-top: 1px solid rgba(255,255,255,0.08); }
+            .stat-cell:nth-child(4) { border-right: none; border-top: 1px solid rgba(255,255,255,0.08); }
+        }
+
+        @media (max-width: 640px) {
+            .nav-menu { display: none; }
+            .hero-name { font-size: 2.5rem; }
+            .info-tiles { grid-template-columns: 1fr; }
+            .expertise-grid { grid-template-columns: 1fr; }
+            .stats-bar .container { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo">Ismail <span>Hossain</span></a>
+            <ul class="nav-menu" id="navbar-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#expertise">Research</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#domains">Domains</a></li>
+                <li><a href="#conferences">Conferences</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-copy">
+                <p class="hero-kicker">PhD Candidate · Computer Science · UTEP</p>
+                <h1 class="hero-name">Ismail<br>Hossain</h1>
+                <p class="hero-desc">
+                    Researching Large Language Models, trustworthy AI systems, federated learning,
+                    and social-network security at the SUPREME Lab, University of Texas at El Paso.
+                </p>
+                <div class="hero-links">
+                    <a href="#publications" class="btn btn-primary">View Publications</a>
+                    <a href="#about" class="btn btn-ghost">About Me</a>
+                </div>
+            </div>
+            <div class="hero-photo-wrap">
+                <img src="images/profile-pic-ismail.png" alt="Ismail Hossain">
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="container">
+            <div class="stat-cell">
+                <span class="stat-num" id="citations-all">—</span>
+                <span class="stat-lbl">Citations</span>
+            </div>
+            <div class="stat-cell">
+                <span class="stat-num" id="hindex-all">—</span>
+                <span class="stat-lbl">h-index</span>
+            </div>
+            <div class="stat-cell">
+                <span class="stat-num" id="i10-all">—</span>
+                <span class="stat-lbl">i10-index</span>
+            </div>
+            <div class="stat-cell">
+                <span class="stat-num" id="pub-count">—</span>
+                <span class="stat-lbl">Publications</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div>
+                    <!-- profileCard injected by profile.js — keep this id -->
+                    <div id="profileCard"></div>
+                </div>
+                <div class="about-text">
+                    <div class="section-label">About</div>
+                    <h2>PhD Researcher in Trustworthy AI</h2>
+                    <p>
+                        I am a PhD candidate in Computer Science at the University of Texas at El Paso,
+                        specialising in <strong>Large Language Models</strong>, <strong>multimodal learning</strong>,
+                        and <strong>trustworthy AI systems</strong>.
+                    </p>
+                    <p>
+                        As a Research Assistant in the <strong>SUPREME Lab</strong>, I design scalable AI solutions
+                        with a focus on privacy preservation, robustness, and real-world deployment across
+                        healthcare, cybersecurity, and social networks.
+                    </p>
+                    <div class="info-tiles">
+                        <div class="info-tile">
+                            <div class="info-tile-label">Research Focus</div>
+                            <div class="info-tile-value">LLMs · Privacy-Preserving AI · Federated Learning</div>
+                        </div>
+                        <div class="info-tile">
+                            <div class="info-tile-label">Affiliation</div>
+                            <div class="info-tile-value">UTEP SUPREME Lab</div>
+                        </div>
+                        <div class="info-tile">
+                            <div class="info-tile-label">Expertise</div>
+                            <div class="info-tile-value">Deep Learning · NLP · Cybersecurity</div>
+                        </div>
+                        <div class="info-tile">
+                            <div class="info-tile-label">Email</div>
+                            <div class="info-tile-value" style="font-family:var(--font-mono);font-size:0.82rem;">ihossain@miners.utep.edu</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERTISE -->
+    <section class="expertise" id="expertise">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Research Focus Areas</div>
+                <h2 class="section-title">Key Areas of Expertise</h2>
+                <p class="section-sub">Core research directions and applied domains</p>
+            </div>
+            <div class="expertise-grid">
+                <div class="card-exp">
+                    <div class="card-exp-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Trustworthy AI</h3>
+                    <p>Privacy-preserving and robust AI systems with formal guarantees for safe deployment.</p>
+                </div>
+                <div class="card-exp">
+                    <div class="card-exp-icon"><i class="fas fa-brain"></i></div>
+                    <h3>LLMs &amp; NLP</h3>
+                    <p>Developing efficient language models through optimization and fine-tuning techniques.</p>
+                </div>
+                <div class="card-exp">
+                    <div class="card-exp-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>Federated Learning</h3>
+                    <p>Scalable distributed learning with differential privacy for sensitive data protection.</p>
+                </div>
+                <div class="card-exp">
+                    <div class="card-exp-icon"><i class="fas fa-hospital"></i></div>
+                    <h3>Healthcare AI</h3>
+                    <p>Medical imaging analysis and predictive analytics for clinical applications.</p>
+                </div>
+                <div class="card-exp">
+                    <div class="card-exp-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Social Networks</h3>
+                    <p>Advanced NLP for sentiment analysis and online community safety.</p>
+                </div>
+                <div class="card-exp">
+                    <div class="card-exp-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Cybersecurity</h3>
+                    <p>AI-driven threat detection for critical infrastructure protection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section class="publications" id="publications">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Selected Work</div>
+                <h2 class="section-title">Research Publications</h2>
+                <p class="section-sub">Peer-reviewed contributions across major conferences and journals</p>
+            </div>
+
+            <div class="pub-controls">
+                <input type="text" id="pubSearch" class="search-input" placeholder="Search by title, venue, or keyword…">
+                <span class="search-info" id="pubCount">Loading…</span>
+            </div>
+
+            <div id="loader">
+                <div class="spinner"></div>
+                <p>Loading publications…</p>
+            </div>
+
+            <div id="pubContainer"></div>
+        </div>
+    </section>
+
+    <!-- RESEARCH DOMAINS -->
+    <section class="research-domains" id="domains">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Domain Interests</div>
+                <h2 class="section-title">Research Trajectories</h2>
+                <p class="section-sub">Detailed areas of investigation and application</p>
+            </div>
+
+            <div class="domain-list">
+                <div class="domain-item">
+                    <div class="domain-title"><i class="fas fa-heartbeat"></i> Healthcare AI &amp; Medical Imaging</div>
+                    <div class="domain-body">
+                        My research in healthcare AI focuses on advancing medical imaging and predictive analytics for improved clinical outcomes.
+                        I develop active learning frameworks, AutoML systems, and deep learning models for disease prediction including diabetic retinopathy
+                        and childhood lead poisoning, enabling early detection and clinical decision support.
+                    </div>
+                </div>
+                <div class="domain-item">
+                    <div class="domain-title"><i class="fas fa-lock"></i> Federated Learning &amp; Privacy-Preserving ML</div>
+                    <div class="domain-body">
+                        I design collaborative federated learning frameworks with differential privacy to protect sensitive data in healthcare and security contexts.
+                        My work includes hierarchical and clustered FL strategies (SCALE, SAFARI) and practical applications like contraband detection from airport X-rays.
+                    </div>
+                </div>
+                <div class="domain-item">
+                    <div class="domain-title"><i class="fas fa-comments"></i> Social Media, NLP &amp; Generative AI</div>
+                    <div class="domain-body">
+                        I explore natural language processing and generative AI to understand and safeguard online social environments. This includes sentiment analysis,
+                        emotion detection in low-resource languages like Bangla, and leveraging LLMs for content filtering and user behaviour prediction.
+                    </div>
+                </div>
+                <div class="domain-item">
+                    <div class="domain-title"><i class="fas fa-atom"></i> Cybersecurity &amp; Quantum AI</div>
+                    <div class="domain-body">
+                        I apply advanced AI to critical infrastructure security, particularly nuclear power plants. My research integrates quantum cryptography,
+                        quantum-inspired federated learning, and LLMs to enhance resilience against cyber threats.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRESENTATION -->
+    <section class="presentation" id="presentation">
+        <div class="container">
+            <div class="section-header centered">
+                <div class="section-label">Defense Materials</div>
+                <h2 class="section-title">PhD Dissertation Proposal</h2>
+                <p class="section-sub">Presentation slides and defense materials</p>
+            </div>
+            <div class="presentation-wrap">
+                <img id="slideshow-img" alt="Presentation Slides">
+                <div class="slide-controls">
+                    <button id="btn-prev" class="btn-control">&#9664; Previous</button>
+                    <button id="btn-play" class="btn-control active">&#9654; Play</button>
+                    <button id="btn-pause" class="btn-control">&#9646;&#9646; Pause</button>
+                    <button id="btn-next" class="btn-control">Next &#9654;</button>
+                </div>
+                <div class="slide-counter">
+                    <span id="slide-indicator">Slide 1 / 0</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-header centered">
+                <div class="section-label">Photos</div>
+                <h2 class="section-title">Gallery</h2>
+                <p class="section-sub">Professional photos and event coverage</p>
+            </div>
+            <div class="gallery-wrap">
+                <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner" id="carousel-container"></div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONFERENCES -->
+    <section class="conferences" id="conferences">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Upcoming Deadlines</div>
+                <h2 class="section-title">Conferences</h2>
+                <p class="section-sub">
+                    <a href="https://supreme-lab.github.io/conferences-deadline/" style="color:var(--accent-dim);text-decoration:none;">
+                        View full deadline dashboard ↗
+                    </a>
+                </p>
+            </div>
+            <div class="table-wrap">
+                <table id="conference-table">
+                    <thead>
+                        <tr>
+                            <th>Conference</th>
+                            <th>Cycle</th>
+                            <th>Submission Deadline</th>
+                            <th>Location</th>
+                        </tr>
+                    </thead>
+                    <tbody id="conference-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>Ismail Hossain</strong> &nbsp;·&nbsp; UTEP SUPREME Lab &nbsp;·&nbsp; &copy; 2024</p>
+        <p style="margin-top:0.35rem;">Advancing Trustworthy AI Research</p>
+    </footer>
+
+    <!-- Bootstrap 5 for carousel -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Data + functionality scripts (unchanged) -->
+    <script src="scripts/profile.js"></script>
+    <script src="scripts/navbar.js"></script>
+    <script src="scripts/index.js"></script>
+    <script src="scripts/conferences.js"></script>
+    <script src="scripts/updates.js"></script>
+    <script src="scripts/googlescholar.js"></script>
+    <script src="scripts/presentation.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Count publications once the container is populated
+            const countPubs = setInterval(() => {
+                const container = document.getElementById('pubContainer');
+                if (container && container.children.length > 0) {
+                    const count = document.querySelectorAll('.year-section li').length;
+                    const el = document.getElementById('pub-count');
+                    if (el) el.textContent = count;
+                    clearInterval(countPubs);
+                }
+            }, 400);
+        });
+    </script>
+
+</body>
+</html>

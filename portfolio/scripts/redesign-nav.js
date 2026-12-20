@@ -3,15 +3,11 @@
 (function () {
   var TABS = [
     { name: "Home",         href: "index.html" },
-    { name: "Publications", href: "publication.html" },
-    { name: "Research Lab", href: "https://www.cs.utep.edu/stalukder/supremelab/index.html", external: true },
-    { name: "Programming",  href: "programming.html" },
-    { name: "Achievements", href: "achievements.html" },
-    { name: "Education",    href: "education.html" },
-    { name: "About",        href: "about.html" },
+    { name: "Research",     href: "research.html" },
+    { name: "Publications", href: "publications.html" },
+    { name: "Teaching &amp; Mentoring", href: "teaching.html" },
+    { name: "Experience",   href: "cv.html" },
     { name: "Blog",         href: "blog.html" },
-    { name: "Resources",    href: "resources.html" },
-    { name: "Gallery",      href: "gallery.html" }
   ];
 
   var SOCIALS = [
@@ -62,7 +58,7 @@
       '<div class="site-foot-inner">' +
         '<div class="who">Ismail Hossain</div>' +
         '<div class="socials">' + socials + "</div>" +
-        '<div class="meta">PhD Candidate · UTEP SUPREME Lab · © 2024</div>' +
+        '<div class="meta">PhD Candidate · UTEP SUPREME Lab · Last updated December 2026</div>' +
       "</div>";
     document.body.appendChild(foot);
   }

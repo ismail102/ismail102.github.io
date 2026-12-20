@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research | Ismail Hossain</title>
+  <meta name="description" content="Research agenda of Ismail Hossain: AI safety evaluation, agentic AI security, alignment robustness, and privacy-preserving machine learning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">Ismail Hossain</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="teaching.html">Teaching &amp; Mentoring</a>
+      <a href="cv.html">Experience</a>
+      <a href="blog.html">Blog</a>
+      <a class="nav-cv" href="CV_Ismail_Hossain.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>&nbsp; CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">Research</p>
+      <h1>Evaluation science for trustworthy AI</h1>
+      <p class="lede">AI systems are being deployed where safety, security, and reliability are critical. As they become more capable, evaluating them rigorously matters as much as improving their performance.</p>
+    </div>
+  </section>
+
+  <section class="section" style="border-top:none; padding-top: 8px;">
+    <div class="wrap"><div class="prose">
+      <p class="question">Can we trust the measurements we use to evaluate AI safety?</p>
+      <p>Safety benchmarks, automated judges, and security evaluations all produce numbers, but those numbers do not always capture the properties they claim to measure. My research develops <strong>scientifically grounded methods, benchmarks, and evaluation frameworks</strong> for large language models and autonomous AI agents, along three connected directions: whether safety metrics measure what they should, how robust alignment is after deployment, and how secure agentic systems are across planning, memory, tool use, and multi-agent interaction. My long-term goal is to establish <strong>evaluation science as a core part of AI safety</strong>.</p>
+    </div></div>
+  </section>
+
+  <!-- ───────── Journey ───────── -->
+  <section class="section">
+    <div class="wrap cv-grid">
+      <h2>How I got here</h2>
+      <div class="prose">
+        <p class="mt-0">Competitive programming as an undergraduate at CUET (1,100+ problems solved, ACM ICPC Dhaka Regional) taught me to ask why algorithms fail on hard inputs. Three and a half years as a software engineer at Samsung R&amp;D Institute Bangladesh taught me that reliable systems depend on rigorous testing and validation, not only on good algorithms.</p>
+        <p>I began my Ph.D. at Southern Illinois University Carbondale in 2022 and moved with my advisor's group to UTEP in 2024. My early work was on distributed and privacy-preserving machine learning: federated learning, graph learning, and social computing. While building privacy-preserving LLM systems, I noticed that guard models and safety evaluators judged similar inputs inconsistently. Rather than treating that as a bug, I asked whether the evaluation methods were measuring the right thing at all. That question became the foundation of my research program.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 1 ───────── -->
+  <section class="section">
+    <div class="wrap cv-grid">
+      <h2 style="color: var(--navy-2);">01<br><span style="font-size:20px; color: var(--ink);">Safety evaluation &amp; benchmarking</span></h2>
+      <div class="prose">
+        <h3 class="mt-0">Do safety metrics measure what they claim to?</h3>
+        <p>I built a compositional benchmark of roughly <strong>100,000 prompts</strong> that keep harmful intent fixed while systematically varying linguistic structure. With it, I showed that several widely used LLM safety judges respond to <strong>surface wording rather than semantic intent</strong>, which raises serious concerns about the construct validity of current safety evaluations.</p>
+        <p>To address this, I introduced <strong>Optimus</strong>, a model-agnostic continuous metric that scores both how closely a jailbreak prompt matches the intent of a harmful seed prompt and how stealthy it is. Unlike attack-success rate or safe/unsafe labels, Optimus stays informative when binary metrics saturate. It flags harmful intent before a prompt reaches the model, and it can outperform guard models that need fine-tuning for each policy. It is released as <a href="https://pypi.org/project/optimus-jbscorer/" target="_blank" rel="noopener">optimus-jbscorer</a> on PyPI.</p>
+        <p>With colleagues, I extended this line to guardrails in tool-using agents, in <em>When Guardrails Fail: Multilingual Long-Context Safety in Tool-Using Agents</em>, accepted at <strong>NeurIPS 2026</strong>.</p>
+        <div class="chips" style="display:flex; flex-wrap:wrap; gap:6px;"><span class="chip">Construct validity</span><span class="chip">LLM judges</span><span class="chip">Continuous metrics</span><span class="chip">Jailbreaks</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 2 ───────── -->
+  <section class="section">
+    <div class="wrap cv-grid">
+      <h2 style="color: var(--teal);">02<br><span style="font-size:20px; color: var(--ink);">Security of agentic AI</span></h2>
+      <div class="prose">
+        <h3 class="mt-0">Every new capability is a new trust boundary</h3>
+        <p><strong><a href="https://supreme-lab.github.io/agentfence/" target="_blank" rel="noopener">Agent-Fence</a></strong> (AAAI 2026 Summer Symposium) is a trust-boundary framework for analyzing attacks across planning, memory, retrieval, tool execution, and delegation in deep-research agents. <strong><a href="https://supreme-lab.github.io/skillvetbench/" target="_blank" rel="noopener">SkillVetBench</a></strong> builds on it with a benchmark and automated analysis framework that vets third-party agent skills through semantic inspection and sandboxed execution. Its follow-up, <strong>SkillMediator</strong> (<em>Right Tool, Wrong Task</em>, under review), places three enforcement points along a skill's life cycle (artifact vetting, task-scoped authorization, and runtime action mediation) on the principle that capability does not imply authorization. It lowers attack success from 55% to 10% while keeping benign task success at 89%.</p>
+        <p>With my mentee Tanzim Ahad, I have also shown how a single legitimate-looking request can be fragmented into benign subtasks that together violate policy (<em>Semantic Intent Fragmentation</em>, AAAI 2026 Summer Symposium), how causal guardrail signals can make legitimate tool use look like an attack, and how memory poisoning can be mistaken for model failure.</p>
+        <div class="chips" style="display:flex; flex-wrap:wrap; gap:6px;"><span class="chip">Trust boundaries</span><span class="chip">Agent skills</span><span class="chip">Guardrails</span><span class="chip">Memory poisoning</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 3 ───────── -->
+  <section class="section">
+    <div class="wrap cv-grid">
+      <h2 style="color: var(--plum);">03<br><span style="font-size:20px; color: var(--ink);">Alignment robustness</span></h2>
+      <div class="prose">
+        <h3 class="mt-0">Does alignment survive deployment?</h3>
+        <p>In <em>When Safety Geometry Collapses</em> (AAAI 2026 Summer Symposium), I found that <strong>fine-tuning guard models on entirely benign data can substantially degrade their safety</strong> and alter the internal representations responsible for aligned behavior. Representation similarity analysis shows that this is a structural change in the learned safety mechanisms, not ordinary performance variation. The lesson is that alignment has to be verified throughout a model's lifecycle rather than assumed to survive adaptation.</p>
+        <div class="chips" style="display:flex; flex-wrap:wrap; gap:6px;"><span class="chip">Fine-tuning risks</span><span class="chip">Representation analysis</span><span class="chip">Guard models</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Foundations ───────── -->
+  <section class="section">
+    <div class="wrap cv-grid">
+      <h2>Foundations</h2>
+      <div class="prose">
+        <h3 class="mt-0">Scalable benchmarks for AI security</h3>
+        <p><strong><a href="https://iqsec-lab.github.io/LAMDA/" target="_blank" rel="noopener">LAMDA</a></strong> (ICLR 2026) is a longitudinal Android malware benchmark of more than one million apps collected over twelve years, built to study concept drift and long-term model robustness. It reflects a conviction that runs through my work: carefully designed benchmarks are research contributions in their own right, because they shape how future systems are evaluated.</p>
+        <h3>Privacy-preserving and distributed machine learning</h3>
+        <p>My earlier work built a foundation in federated and private learning: <strong><a href="https://ieeexplore.ieee.org/abstract/document/10633530" target="_blank" rel="noopener">SCALE</a></strong> (COMPSAC 2024), a clustered federated learning framework that cuts communication cost, and <strong><a href="https://supreme-lab.github.io/llm-guided-umap/" target="_blank" rel="noopener">LLM-Guided Dynamic-UMAP</a></strong> (CIKM 2025) for client heterogeneity in federated graph learning. <strong><a href="https://supreme-lab.github.io/ai-in-the-loop/" target="_blank" rel="noopener">AI-in-the-Loop</a></strong> (PoPETs 2026) brings these together with LLMs to detect and disrupt scam conversations in real time while keeping user data private.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Ongoing ───────── -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Ongoing projects</h2></div>
+      <ol class="ongoing">
+        <li><h3>Causal analysis of false positives in agentic AI guardrails</h3><p>When and why guardrails misclassify legitimate tool use as malicious, so that safety improves without sacrificing agent utility.</p></li>
+        <li><h3>Evidence-bounded repair of shared agent memory</h3><p>Finding and repairing compromised agent memory, stopping poisoned information from spreading, and verifying that recovery is correct.</p></li>
+        <li><h3>Detecting unintentional errors in autonomous agents</h3><p>Whether LLM-based guardrails catch honest agent mistakes, such as the wrong tool, wrong execution, or wrong recipient, during legitimate tasks.</p></li>
+        <li><h3>Runtime protection of agent skills</h3><p>Security mechanisms that detect malicious third-party skills and prevent unauthorized actions while an agent runs.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ───────── Future agenda ───────── -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Future research agenda</h2></div>
+      <p style="color: var(--ink-2); max-width: 70ch; margin-top: -10px;">As language models become agents that act on external tools, software, and people, reliable evaluation becomes essential. My independent program will pursue four complementary directions.</p>
+      <div class="cards-2">
+        <div class="card">
+          <h3>AI safety evaluation</h3>
+          <p>Frameworks that test whether benchmarks, automated judges, and reward models capture the behaviors they are meant to assess, leading to scalable benchmarks, continuous metrics, and standardized evaluation protocols.</p>
+        </div>
+        <div class="card">
+          <h3>Secure and reliable agentic AI</h3>
+          <p>Tool-use verification, trust-boundary analysis, runtime monitoring, and vulnerability assessment, ultimately as platforms for continuous security assessment of new agent systems.</p>
+        </div>
+        <div class="card">
+          <h3>Robust and interpretable alignment</h3>
+          <p>Understanding the internal mechanisms behind safety behavior, and training and adaptation strategies that preserve alignment through fine-tuning and continual learning, combining mechanistic interpretability with empirical evaluation.</p>
+        </div>
+        <div class="card">
+          <h3>Privacy-preserving AI evaluation</h3>
+          <p>Distributed evaluation that lets organizations assess AI systems on sensitive data without exposing it, which matters most in healthcare, cybersecurity, and finance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Lab, funding, collaboration ───────── -->
+  <section class="section">
+    <div class="wrap cv-grid">
+      <h2>My future lab</h2>
+      <div class="prose">
+        <p class="mt-0">I will build a group focused on the evaluation, security, and reliability of modern AI systems, where <strong>reproducibility and open science are founding principles</strong>. Students will be encouraged to question assumptions, design careful experiments, and release datasets, benchmarks, and software that the wider community can use. I have already mentored nine student researchers, and six of them are co-authors on peer-reviewed papers. See <a href="teaching.html">Teaching &amp; Mentoring</a>.</p>
+        <p class="mb-0">My research aligns with programs at the <strong>NSF, DOE, and DoD</strong>, and with industry research initiatives. I plan to pursue both single-investigator projects and interdisciplinary proposals that combine AI evaluation, security, and systems.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap cv-grid">
+      <h2>Collaborations</h2>
+      <div>
+        <div class="entry">
+          <p class="what">Interdisciplinary research with the University of Illinois Urbana-Champaign</p>
+          <p class="where">Dr. Syed Bahauddin Alam, Department of Nuclear, Plasma, and Radiological Engineering</p>
+          <p class="detail">AI, cybersecurity, federated learning, and privacy-preserving computing for advanced nuclear reactor systems, resulting in first-author papers at NPIC&amp;HMIT 2025 and the Transactions of the American Nuclear Society.</p>
+        </div>
+        <div class="entry">
+          <p class="what">Academic collaborators</p>
+          <div class="logos" style="grid-column: 1 / -1;">
+            <span>University of Texas at Arlington</span><span>Southern Illinois University</span><span>New Mexico Tech</span><span>Hanyang University</span><span>IIT Delhi</span><span>Purdue University</span><span>University of Wisconsin–Madison</span><span>Penn State University</span><span>Florida International University</span>
+          </div>
+        </div>
+        <div class="entry">
+          <p class="what">Industry and national laboratories</p>
+          <div class="logos" style="grid-column: 1 / -1;">
+            <span>John Deere</span><span>NVIDIA</span><span>Idaho National Laboratory</span><span>Sandia National Laboratories</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Dissertation ───────── -->
+  <section class="section">
+    <div class="wrap cv-grid">
+      <h2>Dissertation</h2>
+      <div class="prose">
+        <p class="mt-0"><em>Evolutionary Dynamics of Online Behavior: Modeling Emotional Drift, Vulnerability, and Robust AI Defenses</em>. Expected May 2027.</p>
+        <p class="mb-0">Advisor: <a href="https://www.cs.utep.edu/stalukder/" target="_blank" rel="noopener">Dr. Sajedul Talukder</a>, SUPREME Lab, The University of Texas at El Paso.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <div class="name">Ismail Hossain</div>
+      <div>Ph.D. Candidate, The University of Texas at El Paso · Last updated December 2026</div>
+    </div>
+    <div class="socials">
+      <a href="mailto:ihossain@miners.utep.edu" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      <a href="https://scholar.google.com/citations?user=FexryyIAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a>
+      <a href="https://dblp.org/pid/203/0239.html" target="_blank" rel="noopener" aria-label="DBLP"><i class="ai ai-dblp"></i></a>
+      <a href="https://github.com/ismail102" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://orcid.org/0000-0001-8954-1150" target="_blank" rel="noopener" aria-label="ORCID"><i class="fab fa-orcid"></i></a>
+      <a href="https://www.linkedin.com/in/ismail-hossain-utep/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

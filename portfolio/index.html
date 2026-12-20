@@ -1,500 +1,343 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ismail Hossain — PhD Candidate in Computer Science at UTEP. LLMs, trustworthy AI, federated learning, and social-network security.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ismail Hossain | Trustworthy AI Evaluation &amp; Agentic AI Security</title>
+  <meta name="description" content="Ismail Hossain is a Ph.D. candidate in Computer Science at UTEP working on AI safety evaluation, agentic AI security, and privacy-preserving machine learning. On the 2026–27 academic job market.">
   <meta name="author" content="Ismail Hossain">
-  <title>Ismail Hossain — Researcher Portfolio</title>
-
+  <meta property="og:title" content="Ismail Hossain | Trustworthy AI Evaluation & Agentic AI Security">
+  <meta property="og:description" content="Ph.D. candidate at UTEP (expected May 2027). On the 2026–27 academic job market for faculty and postdoctoral positions.">
+  <meta property="og:image" content="assets/img/ismail-hossain.jpg">
+  <meta property="og:type" content="profile">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="style/redesign.css">
-
-  <style>
-    /* page-local: Bootstrap-injected bits restyled to the design system */
-    .updates-box { overflow-y: auto; padding-right: 6px; }
-    .updates-box::-webkit-scrollbar { width: 6px; }
-    .updates-box::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 99px; }
-    .list-group { display: flex; flex-direction: column; }
-    .list-group-item {
-      display: block; padding: 15px 0; border-top: 1px solid var(--border);
-      color: var(--ink-light); text-decoration: none; transition: opacity .15s;
-    }
-    .list-group:first-child .list-group-item:first-child { border-top: none; }
-    .list-group-item:hover h6 { color: var(--accent); }
-    .list-group-item.active { background: transparent; }
-    .list-group-item h6 { font-family: var(--font-sans); font-weight: 600; font-size: 14.5px; color: var(--ink); margin: 0 0 5px; line-height: 1.35; }
-    .list-group-item p { font-size: 12.5px; color: var(--ink-light); margin: 0 0 8px; line-height: 1.5; }
-    .list-group-item .badge { font-family: var(--font-mono); font-size: 9.5px; font-weight: 500; letter-spacing: .04em;
-      background: var(--surface-3) !important; color: var(--ink-light) !important; padding: 3px 7px; border-radius: 999px; margin: 0 4px 4px 0; display: inline-block; }
-    .carousel { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); }
-    .carousel-item { min-height: 380px; background: var(--surface); }
-    .carousel-item.active { display: flex; align-items: center; justify-content: center; }
-    .slider-img { max-height: 460px; width: auto !important; object-fit: contain; margin: 0 auto; }
-    .carousel-control-prev-icon, .carousel-control-next-icon { filter: invert(1); }
-
-    /* seeking-positions paragraph */
-    .status-para { display: flex; align-items: flex-start; gap: 10px; margin: 24px 0 0; max-width: 46ch;
-      font-family: var(--font-sans); font-size: 14.5px; line-height: 1.65; color: var(--ink-light); text-wrap: pretty; }
-    .status-para .pulse { flex-shrink: 0; margin-top: 6px; }
-    .status-para strong { color: var(--accent); font-weight: 600; }
-
-    /* ───────── selected research projects ───────── */
-    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; }
-    @media (max-width: 900px) { .project-grid { grid-template-columns: 1fr; } }
-
-    .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
-      overflow: hidden; cursor: pointer; transition: border-color .2s, box-shadow .2s, transform .2s; }
-    .project-card:hover { border-color: var(--accent-dim); box-shadow: var(--shadow-md); transform: translateY(-3px); }
-    .project-card.open { border-color: var(--accent); }
-
-    .project-figure { position: relative; height: 150px; display: flex; align-items: center; justify-content: center; }
-    .project-figure::after { content: ""; position: absolute; inset: 0;
-      background-image: radial-gradient(rgba(255,255,255,.4) 1px, transparent 1.5px); background-size: 16px 16px; opacity: .3; }
-    .project-figure .glyph { position: relative; z-index: 1; font-size: 2.6rem; color: rgba(255,255,255,.94);
-      filter: drop-shadow(0 2px 10px rgba(0,0,0,.18)); }
-    .project-figure.has-photo::after { content: none; }
-    .project-figure.has-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .project-body { padding: 20px 22px 22px; }
-    .project-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin: 0 0 10px; }
-    .project-title { font-family: var(--font-serif); font-size: 21px; font-weight: 600; margin: 0; letter-spacing: -.01em; }
-    .project-card--indigo .project-title { color: var(--accent); }
-    .project-card--violet .project-title { color: var(--accent-dim); }
-    .project-card--gold .project-title { color: var(--gold); }
-
-    .project-links { display: flex; gap: 6px; flex-shrink: 0; padding-top: 3px; }
-    .project-links a { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
-      border-radius: 999px; color: #fff; font-size: 12px; text-decoration: none;
-      box-shadow: 0 1px 4px rgba(15,23,42,.22); transition: transform .15s, box-shadow .15s, filter .15s; }
-    .project-links a:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(15,23,42,.28); filter: brightness(1.08); }
-    .project-links a.fig-link--github { background: #181717; }
-    .project-links a.fig-link--hf { background: #ff9d00; }
-    .project-links a.fig-link--web { background: var(--accent); }
-
-    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
-    .project-card--indigo .project-tags .tag-pill { background: var(--accent-soft); color: var(--accent); }
-    .project-card--violet .project-tags .tag-pill { background: color-mix(in oklab, var(--accent-dim) 16%, white); color: var(--accent-dim); }
-    .project-card--gold .project-tags .tag-pill { background: var(--gold-soft); color: var(--gold); }
-
-    .project-teaser { color: var(--ink-light); font-size: 14px; line-height: 1.55; margin: 0; text-wrap: pretty; }
-    .project-full { font-family: var(--font-serif); font-size: 15.5px; line-height: 1.6; color: var(--ink-light);
-      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); text-wrap: pretty; }
-    .project-toggle-row { display: flex; align-items: center; gap: 6px; margin-top: 14px; font-family: var(--font-mono);
-      font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); transition: color .15s; }
-    .project-card:hover .project-toggle-row, .project-card.open .project-toggle-row { color: var(--accent); }
-    .project-toggle-row i { transition: transform .2s; font-size: 9px; }
-    .project-card.open .project-toggle-row i { transform: rotate(180deg); }
-
-    /* ───────── research focus areas ───────── */
-    .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    @media (max-width: 900px) { .focus-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 620px) { .focus-grid { grid-template-columns: 1fr; } }
-
-    .focus-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
-      overflow: hidden; transition: border-color .2s, box-shadow .2s, transform .2s; }
-    .focus-card:hover { border-color: color-mix(in oklab, var(--card-color) 45%, var(--border)); box-shadow: var(--shadow-md); transform: translateY(-3px); }
-
-    .focus-banner { position: relative; height: 150px; display: flex; align-items: center; justify-content: center; overflow: hidden;
-      background:
-        radial-gradient(120% 130% at 26% 20%, color-mix(in oklab, var(--card-color) 24%, white) 0%, color-mix(in oklab, var(--card-color) 7%, white) 45%, var(--surface) 78%); }
-    .focus-banner::before { content: ""; position: absolute; inset: 0;
-      background-image: radial-gradient(color-mix(in oklab, var(--card-color) 55%, white) 1px, transparent 1.5px);
-      background-size: 18px 18px; opacity: .22; }
-    .focus-banner .ring { position: absolute; width: 120px; height: 120px; border-radius: 50%;
-      border: 1.5px dashed color-mix(in oklab, var(--card-color) 38%, transparent); opacity: .55; }
-    .focus-banner .ring.r2 { width: 84px; height: 84px; }
-    .focus-banner .ico { position: relative; z-index: 1; font-size: 2.5rem; color: var(--card-color);
-      filter: drop-shadow(0 6px 14px color-mix(in oklab, var(--card-color) 30%, transparent)); }
-
-    .focus-body { padding: 20px 22px 22px; }
-    .focus-title { font-family: var(--font-serif); font-size: 20px; font-weight: 600; color: var(--ink); margin: 0 0 8px; letter-spacing: -.01em; }
-    .focus-desc { color: var(--ink-light); font-size: 14px; line-height: 1.55; margin: 0 0 16px; text-wrap: pretty; }
-    .focus-divider { height: 2px; width: 100%; border-radius: 2px; margin: 0 0 14px; background: var(--card-color); opacity: .5; }
-    .focus-keywords { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--font-mono);
-      font-size: 10.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--card-color); }
-    .focus-keywords .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--card-color); opacity: .6; flex-shrink: 0; }
-  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ismail Hossain",
+    "jobTitle": "Ph.D. Candidate in Computer Science",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "The University of Texas at El Paso" },
+    "email": "mailto:ihossain@miners.utep.edu",
+    "url": "https://ismail102.github.io/portfolio/",
+    "sameAs": [
+      "https://scholar.google.com/citations?user=FexryyIAAAAJ",
+      "https://github.com/ismail102",
+      "https://orcid.org/0000-0001-8954-1150",
+      "https://www.linkedin.com/in/ismail-hossain-utep/"
+    ]
+  }
+  </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-  <main class="wrap page page-anim">
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">Ismail Hossain</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="teaching.html">Teaching &amp; Mentoring</a>
+      <a href="cv.html">Experience</a>
+      <a href="blog.html">Blog</a>
+      <a class="nav-cv" href="CV_Ismail_Hossain.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>&nbsp; CV</a>
+    </nav>
+  </div>
+</header>
 
-    <!-- HERO -->
-    <section class="hero">
+<main id="main">
+
+  <!-- ───────── Hero ───────── -->
+  <section class="hero">
+    <div class="wrap hero-grid">
       <div>
-        <p class="kicker">PhD Candidate · Computer Science · UTEP</p>
-        <h1>Ismail<br>Hossain</h1>
-        <p class="tagline">Building reliable, efficient, and trustworthy AI — from large language models to federated systems.</p>
-        <div class="status-para">
-          <span class="pulse"></span>
-          <span>Currently seeking a <strong>Research Internship</strong> for Fall 2026, and open to <strong>Postdoctoral</strong> and <strong>Assistant Professor</strong> positions starting Spring/Fall 2027 — in Large Language Models (LLMs), Agentic AI, Foundation Models, AI Alignment & Safety, and Machine Learning.</span>
-        </div>
-        <div class="links">
-          <a class="btn primary" href="CV_Ismail_Hossain.pdf" target="_blank" rel="noopener"><i class="fas fa-file-arrow-down"></i> Curriculum Vitae</a>
-          <a class="btn" href="https://scholar.google.com/citations?user=FexryyIAAAAJ&hl=en" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i> Scholar</a>
-          <a class="btn" href="https://github.com/ismail102" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/ismail-hossain-utep/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
-        </div>
-      </div>
-      <div class="hero-photo"><img src="../images/profile-pic-ismail.png" alt="Ismail Hossain"></div>
-    </section>
+        <p class="kicker">Ph.D. Candidate · Computer Science</p>
+        <h1>Ismail Hossain</h1>
+        <p class="role">
+          <a href="https://www.cs.utep.edu/stalukder/supremelab/index.html" target="_blank" rel="noopener">SUPREME Lab</a>,
+          The University of Texas at El Paso
+        </p>
 
-    <!-- STATS -->
-    <section class="block">
-      <div class="stats">
-        <div class="stat"><span class="v" id="citations-all">313</span><div class="l">Citations</div></div>
-        <div class="stat"><span class="v" id="hindex-all">10</span><div class="l">h-index</div></div>
-        <div class="stat"><span class="v" id="i10-all">10</span><div class="l">i10-index</div></div>
-        <div class="stat"><span class="v" id="pub-count">35</span><div class="l">Publications</div></div>
-      </div>
-    </section>
+        <p class="thesis">Trustworthy AI begins with <em>trustworthy evaluation</em>. I build the benchmarks, metrics, and security frameworks that show whether language models and AI agents are as safe as we think.</p>
 
-    <!-- ABOUT + INTERESTS + UPDATES -->
-    <section class="block">
-      <div class="home-grid">
-        <div>
-          <div class="section-label">About</div>
-          <div class="bio">
-            <p>I am a PhD candidate in Computer Science at the University of Texas at El Paso, specializing in Large Language Models (LLMs), multimodal learning, efficient deep-learning architectures, and scalable model-training pipelines. My research spans transformer optimization, robustness, alignment, self-supervised learning, active learning, and real-world AI deployment, with publications across CIKM, PoPETs, AAAI (ICWSM), HyperText, and ASONAM.</p>
-            <p>As a Research Assistant in the SUPREME Lab, I build and evaluate LLMs, develop distributed training workflows (FSDP), design multimodal architectures, and explore PEFT/LoRA, RAG, generative modeling, and behavior modeling. My work focuses on creating reliable, efficient, and trustworthy AI systems.</p>
-          </div>
-          <div class="section-label" style="margin-top:40px;">Current Research Interests</div>
+        <div class="market" role="note">
+          <span class="pulse" aria-hidden="true"></span>
           <div>
-            <div class="interest"><div class="t">Trustworthy &amp; Privacy-Preserving AI</div></div>
-            <div class="interest"><div class="t">Large Language Models &amp; Multimodal Intelligence</div></div>
-            <div class="interest"><div class="t">Deep Learning for Cybersecurity &amp; Social Network Analysis</div></div>
-            <div class="interest"><div class="t">Federated &amp; Edge Machine Learning Systems</div></div>
+            <h2>I am on the 2026–27 academic job market.</h2>
+            <p>I am seeking <strong>tenure-track Assistant Professor</strong> and <strong>Postdoctoral</strong> positions in AI safety, AI security, and trustworthy machine learning. I expect to complete my Ph.D. in <strong>May 2027</strong>. My research and teaching statements and references are available on request.</p>
           </div>
         </div>
+
+        <div class="hero-bio">
+          <p>I work with <a href="https://www.cs.utep.edu/stalukder/" target="_blank" rel="noopener">Dr. Sajedul Talukder</a> in the Security and Privacy-Enhanced Machine Learning (SUPREME) Lab. My research starts from one question: <strong>can we trust the measurements we use to evaluate AI safety?</strong> I have shown that widely used LLM safety judges react to surface wording rather than harmful intent, that guard models can lose their safety alignment after fine-tuning on entirely benign data, and that agents can be steered into policy violations through requests that look legitimate. I then build what is missing: <strong>continuous safety metrics, security benchmarks for agent ecosystems, and privacy-preserving defenses</strong>.</p>
+          <p>My work appears at <strong>NeurIPS, ICLR, PoPETs, AAAI, CIKM, and ICWSM</strong>, and I release it as open-source tools such as <a href="https://pypi.org/project/optimus-jbscorer/" target="_blank" rel="noopener">optimus-jbscorer</a> and <a href="https://huggingface.co/spaces/supreme-lab/AgentSkillBench" target="_blank" rel="noopener">AgentSkillBench</a>. Before my Ph.D., I spent three and a half years as a software engineer at Samsung R&amp;D Institute Bangladesh, where I learned that reliable systems depend on rigorous testing as much as on good algorithms.</p>
+        </div>
+
+        <div class="btns">
+          <a class="btn primary" href="CV_Ismail_Hossain.pdf" target="_blank" rel="noopener"><i class="fas fa-file-arrow-down"></i> Download CV</a>
+          <a class="btn" href="research.html"><i class="fas fa-compass"></i> Research agenda</a>
+          <a class="btn" href="https://scholar.google.com/citations?user=FexryyIAAAAJ&amp;hl=en" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i> Google Scholar</a>
+          <a class="btn" href="mailto:ihossain@miners.utep.edu"><i class="fas fa-envelope"></i> Email</a>
+        </div>
+      </div>
+
+      <aside class="portrait">
+        <img src="assets/img/ismail-hossain.jpg" alt="Portrait of Ismail Hossain" width="640" height="700">
+        <ul class="contact-list">
+          <li><i class="fas fa-envelope"></i><a href="mailto:ihossain@miners.utep.edu">ihossain@miners.utep.edu</a></li>
+          <li><i class="fas fa-building-columns"></i>CCSB 2.0902D, UTEP, El Paso, TX</li>
+          <li><i class="ai ai-google-scholar"></i><a href="https://scholar.google.com/citations?user=FexryyIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><i class="fab fa-github"></i><a href="https://github.com/ismail102" target="_blank" rel="noopener">github.com/ismail102</a></li>
+          <li><i class="fab fa-linkedin"></i><a href="https://www.linkedin.com/in/ismail-hossain-utep/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><i class="fab fa-orcid"></i><a href="https://orcid.org/0000-0001-8954-1150" target="_blank" rel="noopener">0000-0001-8954-1150</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ───────── At a glance ───────── -->
+  <section class="section" aria-labelledby="glance-h">
+    <div class="wrap">
+      <h2 id="glance-h" class="sr-only">At a glance</h2>
+      <div class="glance">
+        <div><p class="num">437</p><p class="lbl">citations on Google Scholar, with an h-index of 11 and an i10-index of 13</p></div>
+        <div><p class="num">6</p><p class="lbl">papers accepted in 2026, at NeurIPS, ICLR, PoPETs, and the AAAI Symposium Series</p></div>
+        <div><p class="num">9</p><p class="lbl">student researchers mentored; six are co-authors on published papers</p></div>
+        <div><p class="num">25</p><p class="lbl">papers reviewed for ICLR, NeurIPS, AAAI, ICWSM, ASONAM, and CogSci, plus the NDSS 2026 Artifact Evaluation Committee</p></div>
+      </div>
+      <p class="glance-note">Citation figures from Google Scholar, December 2026.</p>
+      <div class="venues">
+        Published at
+        <span class="v">NeurIPS</span><span class="v">ICLR</span><span class="v">PoPETs</span><span class="v">AAAI</span><span class="v">CIKM</span><span class="v">ICWSM</span><span class="v">ACM HyperText</span><span class="v">COMPSAC</span><span class="v">ASONAM</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Research thrusts ───────── -->
+  <section class="section" aria-labelledby="research-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="research-h">Research</h2>
+        <a class="more" href="research.html">Full research agenda <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="thrusts">
+        <article class="thrust t1">
+          <p class="idx">DIRECTION 01</p>
+          <h3>AI safety evaluation &amp; benchmarking</h3>
+          <p>Do safety benchmarks and LLM judges measure what they claim to? I build large compositional benchmarks that test this, and continuous metrics such as Optimus that stay informative when binary attack-success rates saturate.</p>
+          <div class="chips"><span class="chip">Evaluation science</span><span class="chip">LLM judges</span><span class="chip">Jailbreaks</span></div>
+        </article>
+        <article class="thrust t2">
+          <p class="idx">DIRECTION 02</p>
+          <h3>Security of agentic AI systems</h3>
+          <p>Agents plan, remember, call tools, install third-party skills, and delegate to other agents, and every step is a trust boundary. I map these attack surfaces and build tools that stop malicious skills before they act.</p>
+          <div class="chips"><span class="chip">Agent security</span><span class="chip">Guardrails</span><span class="chip">Multi-agent</span></div>
+        </article>
+        <article class="thrust t3">
+          <p class="idx">DIRECTION 03</p>
+          <h3>Alignment robustness &amp; privacy</h3>
+          <p>Safety properties can quietly disappear after deployment. I study how fine-tuning reshapes the internal geometry of aligned models, and I build federated, differentially private systems that protect users directly.</p>
+          <div class="chips"><span class="chip">Alignment</span><span class="chip">Representations</span><span class="chip">Federated learning</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── News ───────── -->
+  <section class="section" aria-labelledby="news-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="news-h">News</h2></div>
+      <ul class="news">
+        <li><time>Dec 2026</time><span><span class="tag-new">NEW</span>I am on the academic job market for faculty and postdoctoral positions. <a href="CV_Ismail_Hossain.pdf" target="_blank" rel="noopener">Here is my CV.</a></span></li>
+        <li><time>Jan 2027</time><span>Upcoming guest lecture, <em>User Privacy on Social Media</em>, in the Application of LLMs graduate course at New Mexico Tech.</span></li>
+        <li><time>2026</time><span><strong>NeurIPS 2026:</strong> <em>When Guardrails Fail: Multilingual Long-Context Safety in Tool-Using Agents</em> accepted.</span></li>
+        <li><time>Oct 2026</time><span>Gave two guest lectures at UTEP: <em>Software Testing Fundamentals</em> (CS 4311, Software Engineering) and <em>Local vs. Global Explanations for AI Models</em> (Responsible AI graduate course).</span></li>
+        <li><time>2026</time><span>Presented <em>AI-in-the-Loop</em> at <strong>PETs 2026</strong> in Calgary, supported by an <strong>NSF Student Travel Award</strong> and a UTEP College of Engineering travel grant.</span></li>
+        <li><time>Aug 2026</time><span>New preprints with my mentee Tanzim Ahad on <a href="https://arxiv.org/abs/2608.29942" target="_blank" rel="noopener">false positives in causal guardrails</a> and on memory poisoning in agentic AI.</span></li>
+      </ul>
+      <details class="older">
+        <summary>Older news</summary>
+        <ul class="news">
+          <li><time>2026</time><span>Three papers on guard-model fine-tuning, deep-research agent security, and multi-agent compositional attacks at the <strong>AAAI 2026 Summer Symposium Series</strong>.</span></li>
+          <li><time>2026</time><span><strong>LAMDA</strong>, a 12-year, 1M+ app Android malware benchmark for concept drift, accepted at <strong>ICLR 2026</strong>.</span></li>
+          <li><time>Apr 2026</time><span>Won <strong>3rd place of 47 participants</strong> at UTEP's Miners Pitch Competition, pitching <em>AI-in-the-Loop</em> as a startup. <a href="https://www.linkedin.com/feed/update/urn:li:activity:7454249306624106496/" target="_blank" rel="noopener">Post</a></span></li>
+          <li><time>Dec 2025</time><span>Completed my Ph.D. dissertation proposal.</span></li>
+          <li><time>Oct 2025</time><span>Released <a href="https://pypi.org/project/optimus-jbscorer/" target="_blank" rel="noopener">optimus-jbscorer</a> on PyPI, an open-source continuous jailbreak scoring library.</span></li>
+          <li><time>Sep 2025</time><span><strong>AI-in-the-Loop</strong> accepted at <strong>PoPETs 2026</strong> (20% acceptance rate).</span></li>
+          <li><time>2025</time><span>Papers at <strong>CIKM 2025</strong>, <strong>ACM HyperText 2025</strong>, and <strong>ASONAM 2025</strong>.</span></li>
+          <li><time>May 2025</time><span>Earned my M.S. in Computer Science from UTEP.</span></li>
+          <li><time>Fall 2024</time><span>Moved with the SUPREME Lab from Southern Illinois University Carbondale to UTEP.</span></li>
+          <li><time>Jul 2024</time><span>Our ASONAM paper <em>SocialRec</em> was <a href="https://www.devdiscourse.com/article/entertainment/3036535-socialrec-revolutionizing-social-media-personalization-with-advanced-ai" target="_blank" rel="noopener">covered by Devdiscourse</a>.</span></li>
+          <li><time>Jun 2024</time><span>Presented <em>EMOVIS</em> at <strong>ICWSM 2024</strong> in Buffalo, NY, with a $1,300 NSF student travel award.</span></li>
+          <li><time>Mar 2024</time><span>Received the Distinguished Student Service Award from Southern Illinois University Carbondale.</span></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- ───────── Selected publications ───────── -->
+  <section class="section" aria-labelledby="pubs-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="pubs-h">Selected publications</h2>
+        <a class="more" href="publications.html">All publications <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <article class="pub">
+        <div><span class="vtag star">NeurIPS '26</span></div>
         <div>
-          <div class="section-label">Updates</div>
-          <div class="updates-box">
-            <div class="list-group"></div>
+          <h3 class="pub-title">When Guardrails Fail: Multilingual Long-Context Safety in Tool-Using Agents</h3>
+          <p class="pub-authors">Md Jahangir Alam, <span class="me">Ismail Hossain</span>, Tanzim Ahad, Sajedul Talukder</p>
+          <p class="pub-venue">Conference on Neural Information Processing Systems (NeurIPS), 2026</p>
+          <p class="pub-tldr">Studies how guardrails for tool-using agents hold up when harmful requests arrive in other languages and inside long contexts.</p>
+          <div class="flags"><span class="flag acc"><i class="fas fa-check"></i> Accepted</span></div>
+        </div>
+      </article>
+
+      <article class="pub has-thumb">
+        <div class="pub-thumb"><img class="fig" src="assets/img/ai-in-the-loop-fig.jpg" alt="AI-in-the-Loop architecture: data, fine-tuning, detection, prevention, and federated learning" loading="lazy"><span class="vtag">PoPETs '26</span></div>
+        <div>
+          <h3 class="pub-title"><a href="https://supreme-lab.github.io/ai-in-the-loop/" target="_blank" rel="noopener">AI-in-the-Loop: Privacy Preserving Real-Time Scam Detection and Conversational Scambaiting by Leveraging LLMs and Federated Learning</a></h3>
+          <p class="pub-authors"><span class="me">Ismail Hossain</span>, Sai Puppala, Md Jahangir Alam, Sajedul Talukder</p>
+          <p class="pub-venue">Proceedings on Privacy Enhancing Technologies (PoPETs), 2026, Issue 1 <span class="rate">20% acceptance</span></p>
+          <p class="pub-tldr">An instruction-tuned LLM detects scam conversations and safely engages scammers in real time; federated learning with differential privacy keeps it improving without sharing raw chats.</p>
+          <div class="flags"><span class="flag award"><i class="fas fa-award"></i> NSF Student Travel Award</span><span class="flag award"><i class="fas fa-trophy"></i> 3rd place, Miners Pitch 2026</span></div>
+          <div class="links"><a href="https://supreme-lab.github.io/ai-in-the-loop/" target="_blank" rel="noopener"><i class="fas fa-globe"></i> Project page</a></div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div><span class="vtag">ICLR '26</span></div>
+        <div>
+          <h3 class="pub-title"><a href="https://iqsec-lab.github.io/LAMDA/" target="_blank" rel="noopener">LAMDA: A Longitudinal Android Malware Benchmark for Concept Drift Analysis</a></h3>
+          <p class="pub-authors">M. A. Haque, <span class="me">Ismail Hossain</span>, M. M. Kamol, Md Jahangir Alam, S. K. Amalapuram, Sajedul Talukder, M. S. Rahman</p>
+          <p class="pub-venue">International Conference on Learning Representations (ICLR), 2026 <span class="rate">28% acceptance</span></p>
+          <p class="pub-tldr">More than one million apps collected over twelve years, enabling systematic study of how malware detectors degrade under concept drift.</p>
+          <div class="links">
+            <a href="https://iqsec-lab.github.io/LAMDA/" target="_blank" rel="noopener"><i class="fas fa-globe"></i> Project page</a>
+            <a href="https://arxiv.org/abs/2505.18551" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i> arXiv</a>
           </div>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <!-- EXPERTISE -->
-    <section class="block">
-      <div class="section-label">Research Focus Areas</div>
-      <div class="focus-grid">
-
-        <div class="focus-card" style="--card-color:#4a3aa7;">
-          <div class="focus-banner">
-            <div class="ring"></div><div class="ring r2"></div>
-            <i class="fas fa-shield-halved ico"></i>
-          </div>
-          <div class="focus-body">
-            <h3 class="focus-title">Trustworthy AI</h3>
-            <p class="focus-desc">Privacy-preserving and robust AI systems with formal guarantees for safe deployment.</p>
-            <div class="focus-divider"></div>
-            <div class="focus-keywords"><span>Privacy</span><span class="dot"></span><span>Robustness</span><span class="dot"></span><span>Safety</span></div>
-          </div>
+      <article class="pub">
+        <div><span class="vtag ws">AAAI SSS '26</span></div>
+        <div>
+          <h3 class="pub-title">When Safety Geometry Collapses: Fine-Tuning Vulnerabilities in Agentic Guard Models</h3>
+          <p class="pub-authors"><span class="me">Ismail Hossain</span>, Sai Puppala, Md Jahangir Alam, Sajedul Talukder</p>
+          <p class="pub-venue">AAAI 2026 Summer Symposium Series</p>
+          <p class="pub-tldr">Fine-tuning guard models on entirely benign data can erase their safety behavior; representation analysis shows the learned safety mechanisms themselves change, not just performance.</p>
+          <div class="flags"><span class="flag media"><i class="fas fa-newspaper"></i> Covered by Alabia AI Insights</span></div>
         </div>
+      </article>
 
-        <div class="focus-card" style="--card-color:#2a78d6;">
-          <div class="focus-banner">
-            <div class="ring"></div><div class="ring r2"></div>
-            <i class="fas fa-brain ico"></i>
-          </div>
-          <div class="focus-body">
-            <h3 class="focus-title">LLMs &amp; NLP</h3>
-            <p class="focus-desc">Efficient language models through optimization, fine-tuning, and alignment techniques.</p>
-            <div class="focus-divider"></div>
-            <div class="focus-keywords"><span>LLMs</span><span class="dot"></span><span>NLP</span><span class="dot"></span><span>Fine-Tuning</span></div>
-          </div>
+      <article class="pub has-thumb">
+        <div class="pub-thumb"><img class="fig" src="assets/img/skillmediator-fig.jpg" alt="SkillMediator three-gate architecture: artifact vetting, invocation authorization, and runtime action mediation" loading="lazy"><span class="vtag rev">Under review</span></div>
+        <div>
+          <h3 class="pub-title">Right Tool, Wrong Task: Stopping Malicious Agent Skills Before They Act</h3>
+          <p class="pub-authors"><span class="me">Ismail Hossain</span>, Sai Puppala, Tanzim Ahad, Md Jahangir Alam, Sajedul Talukder</p>
+          <p class="pub-venue">Under review</p>
+          <p class="pub-tldr"><strong>SkillMediator</strong> places three enforcement points along a skill's life cycle: artifact vetting before installation, task-scoped authorization at invocation, and action-level mediation at runtime. Its guiding principle is that capability does not imply authorization. Across the runtime suite it cuts attack success from 55% to 10% while keeping benign task success at 89%.</p>
         </div>
+      </article>
+    </div>
+  </section>
 
-        <div class="focus-card" style="--card-color:#1baf7a;">
-          <div class="focus-banner">
-            <div class="ring"></div><div class="ring r2"></div>
-            <i class="fas fa-network-wired ico"></i>
-          </div>
-          <div class="focus-body">
-            <h3 class="focus-title">Federated Learning</h3>
-            <p class="focus-desc">Scalable distributed learning with differential privacy for sensitive-data protection.</p>
-            <div class="focus-divider"></div>
-            <div class="focus-keywords"><span>Federated Learning</span><span class="dot"></span><span>DP</span><span class="dot"></span><span>Distributed AI</span></div>
-          </div>
-        </div>
-
-        <div class="focus-card" style="--card-color:#008300;">
-          <div class="focus-banner">
-            <div class="ring"></div><div class="ring r2"></div>
-            <i class="fas fa-heart-pulse ico"></i>
-          </div>
-          <div class="focus-body">
-            <h3 class="focus-title">Healthcare AI</h3>
-            <p class="focus-desc">Medical-imaging analysis and predictive analytics for clinical applications.</p>
-            <div class="focus-divider"></div>
-            <div class="focus-keywords"><span>Medical Imaging</span><span class="dot"></span><span>Prediction</span><span class="dot"></span><span>AI</span></div>
-          </div>
-        </div>
-
-        <div class="focus-card" style="--card-color:#e87ba4;">
-          <div class="focus-banner">
-            <div class="ring"></div><div class="ring r2"></div>
-            <i class="fas fa-comments ico"></i>
-          </div>
-          <div class="focus-body">
-            <h3 class="focus-title">Social Networks</h3>
-            <p class="focus-desc">Advanced NLP for sentiment analysis and online-community safety.</p>
-            <div class="focus-divider"></div>
-            <div class="focus-keywords"><span>Social Media</span><span class="dot"></span><span>NLP</span><span class="dot"></span><span>Sentiment</span></div>
-          </div>
-        </div>
-
-        <div class="focus-card" style="--card-color:#eb6834;">
-          <div class="focus-banner">
-            <div class="ring"></div><div class="ring r2"></div>
-            <i class="fas fa-lock ico"></i>
-          </div>
-          <div class="focus-body">
-            <h3 class="focus-title">Cybersecurity</h3>
-            <p class="focus-desc">AI-driven threat detection for critical-infrastructure protection.</p>
-            <div class="focus-divider"></div>
-            <div class="focus-keywords"><span>Threat Detection</span><span class="dot"></span><span>Security</span><span class="dot"></span><span>ML</span></div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="block">
-      <div class="section-label">Selected Research Projects</div>
-      <div class="project-grid" id="projects">
-
-        <div class="project-card project-card--indigo" data-project>
-          <div class="project-figure has-photo">
-            <img src="../images/ai-in-the-loop.png" alt="AI-in-the-Loop — privacy-preserving real-time scam detection and conversational scambaiting pipeline">
-          </div>
+  <!-- ───────── Open-source projects ───────── -->
+  <section class="section" aria-labelledby="proj-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="proj-h">Open-source research software</h2></div>
+      <div class="projects">
+        <article class="project">
+          <img class="fig" src="assets/img/skillvetbench-fig.jpg" alt="SkillVetBench pipeline: semantic analysis and programmatic analysis of agent skills" loading="lazy">
           <div class="project-body">
-            <div class="project-title-row">
-              <h3 class="project-title">AI-in-the-Loop</h3>
-              <div class="project-links">
-                <a class="fig-link--web" href="https://supreme-lab.github.io/ai-in-the-loop/" target="_blank" rel="noopener" title="Source Code"><i class="fas fa-arrow-up-right-from-square"></i></a>
-              </div>
+            <h3>AgentSkillBench</h3>
+            <p class="sub">Agent skill security</p>
+            <p>An LLM-as-judge framework that scores instruction- and code-layer vulnerabilities in agent skills with a five-dimensional Skill Agentic Risk Score alongside CVSS v4.0, with remediation guidance and a live leaderboard.</p>
+            <div class="links">
+              <a href="https://github.com/supreme-lab/SkillVetBench/tree/master" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+              <a href="https://huggingface.co/spaces/supreme-lab/AgentSkillBench" target="_blank" rel="noopener"><i class="fas fa-chart-simple"></i> Hugging Face</a>
             </div>
-            <div class="project-tags">
-              <span class="tag-pill">Federated Learning</span>
-              <span class="tag-pill">Differential Privacy</span>
-              <span class="tag-pill">Instruction Tuning</span>
-              <span class="tag-pill">LLM Safety</span>
-            </div>
-            <p class="project-teaser">A single instruction-tuned LLM operating as a multitask backbone for scam detection, PII identification, engagement scoring, and scambaiting response generation.</p>
-            <div class="project-full" hidden>
-              <p>Driven by a safety-aware utility function balancing scammer engagement against PII and behavioral risk. Guard-model calibration across LlamaGuard/LlamaGuard2/3/MD-Judge; federated learning with differential privacy holds safety performance stable across clients.</p>
-            </div>
-            <div class="project-toggle-row"><span>View full details</span> <i class="fas fa-chevron-down"></i></div>
           </div>
-        </div>
-
-        <div class="project-card project-card--violet" data-project>
-          <div class="project-figure has-photo">
-            <img src="../images/skillvetbench.png" alt="SkillVetBench — dual-metric SARS and CVSS v4.0 auditing framework for agentic AI skill files">
-          </div>
+        </article>
+        <article class="project">
+          <div class="ph"><code>pip install optimus-jbscorer<small>LLM safety metric</small></code></div>
           <div class="project-body">
-            <div class="project-title-row">
-              <h3 class="project-title">SkillVetBench</h3>
-              <div class="project-links">
-                <a class="fig-link--github" href="https://github.com/supreme-lab/SkillVetBench/tree/master" target="_blank" rel="noopener" title="Source Code (GitHub)"><i class="fab fa-github"></i></a>
-                <a class="fig-link--hf" href="https://huggingface.co/spaces/supreme-lab/AgentSkillBench" target="_blank" rel="noopener" title="Live Leaderboard"><i class="fas fa-trophy"></i></a>
-              </div>
+            <h3>optimus-jbscorer</h3>
+            <p class="sub">LLM safety evaluation</p>
+            <p>A training-free jailbreak metric that combines harmful-intent similarity and prompt harmfulness into a continuous 0–1 score, capturing risk that binary attack-success rate misses.</p>
+            <div class="links">
+              <a href="https://pypi.org/project/optimus-jbscorer/" target="_blank" rel="noopener"><i class="fab fa-python"></i> PyPI</a>
+              <a href="https://github.com/ismail102/optimus-jbscorer" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
             </div>
-            <div class="project-tags">
-              <span class="tag-pill">LLM Evaluation</span>
-              <span class="tag-pill">Agentic AI Security</span>
-              <span class="tag-pill">HuggingFace</span>
-            </div>
-            <p class="project-teaser">An open-source dual-metric framework auditing agentic AI skill files via the Skill Agentic Risk Score (SARS) and CVSS v4.0 adapted for agentic contexts.</p>
-            <div class="project-full" hidden>
-              <p>SARS is a 0–10 composite over instruction-fidelity risk, data gravity, action irreversibility, blast radius, and chain amplification. Detects 12+ vulnerability categories with structured remediation reports across Anthropic/OpenAI/HuggingFace/Ollama backends, ClawHub registry integration, and a live leaderboard on Hugging Face Spaces.</p>
-            </div>
-            <div class="project-toggle-row"><span>View full details</span> <i class="fas fa-chevron-down"></i></div>
           </div>
-        </div>
-
-        <div class="project-card project-card--gold" data-project>
-          <div class="project-figure has-photo">
-            <img src="../images/multi-agent-chat.png" alt="Multi-Agent Chat — local AI assistant with persistent conversational memory and a multi-agent RAG pipeline">
-          </div>
+        </article>
+        <article class="project">
+          <img class="fig-dark" src="assets/img/agent-trace.jpg" alt="Agent Trace live map view showing model steps, tool calls, subagents, and permission waits" loading="lazy">
           <div class="project-body">
-            <div class="project-title-row">
-              <h3 class="project-title">Multi-Agent Chat</h3>
-              <div class="project-links">
-                <a class="fig-link--github" href="https://github.com/ismail102/multi-agent-chat" target="_blank" rel="noopener" title="Source Code"><i class="fab fa-github"></i></a>
-              </div>
-            </div>
-            <div class="project-tags">
-              <span class="tag-pill">Conversational Memory</span>
-              <span class="tag-pill">RAG</span>
-              <span class="tag-pill">Multi-Agent Systems</span>
-            </div>
-            <p class="project-teaser">A fully local AI assistant with persistent conversational memory: a SQLite + ChromaDB memory layer provides embedding-based semantic recall over past turns and document chunks.</p>
-            <div class="project-full" hidden>
-              <p>Backed by a 10-step RAG pipeline with multi-GPU parallel embeddings streaming progress over SSE; a planner routes each request by intent to specialist agents (code + tester, language, vision, image generation), with a checker verifying every answer.</p>
-            </div>
-            <div class="project-toggle-row"><span>View full details</span> <i class="fas fa-chevron-down"></i></div>
+            <h3>Agent-trace</h3>
+            <p class="sub">Agent observability</p>
+            <p>An open-source Claude Code plugin with live map, timeline, and insights views of model steps, tool calls, subagents, and permission waits, for latency and token analysis without storing or sending trace data.</p>
+            <div class="links"><a href="https://github.com/ismail102/agent-trace" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
           </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- PUBLICATIONS -->
-    <section class="block">
-      <div class="section-label">Publications at a Glance</div>
-      <div class="pub-toolbar">
-        <div class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
-          <input type="text" id="pubSearch" placeholder="Search by title, venue, or keyword…">
-        </div>
-        <span class="mono" id="pubCount" style="font-size:13px;color:var(--ink-faint);"></span>
-      </div>
-      <div id="loader"><div class="spinner"></div><p>Loading data…</p></div>
-      <div id="pubContainer"></div>
-    </section>
-
-    <!-- RESEARCH DOMAINS -->
-    <section class="block">
-      <div class="section-label">Research Domain Interests</div>
-      <div class="domain-list" id="domains">
-        <div class="domain open" data-domain>
-          <div class="domain-head">
-            <span class="dn">01</span>
-            <h3>Healthcare AI &amp; Medical Imaging</h3>
-            <span class="toggle">−</span>
+        </article>
+        <article class="project">
+          <img class="fig" src="assets/img/ai-in-the-loop-fig.jpg" alt="AI-in-the-Loop system architecture" loading="lazy">
+          <div class="project-body">
+            <h3>AI-in-the-Loop</h3>
+            <p class="sub">Privacy-preserving scam defense</p>
+            <p>Real-time scam detection and scambaiting that balances engagement, PII risk, and harm reduction, with private model adaptation through federated learning and differential privacy.</p>
+            <div class="links"><a href="https://supreme-lab.github.io/ai-in-the-loop/" target="_blank" rel="noopener"><i class="fas fa-globe"></i> Project page</a></div>
           </div>
-          <div class="dfull">My research in healthcare AI focuses on advancing medical imaging and predictive analytics for improved clinical outcomes. I have worked on developing active learning frameworks, AutoML systems, and data-driven approaches that enhance image interpretation and diagnostic accuracy. Beyond imaging, my contributions extend to disease prediction, such as childhood and pregnancy lead poisoning and diabetic retinopathy, where deep learning models provide early detection and decision support. I have also explored conversational AI, designing personalized healthcare chatbots powered by federated learning and GPT-based architectures to improve accessibility and patient engagement in clinical contexts.</div>
-        </div>
-        <div class="domain" data-domain>
-          <div class="domain-head">
-            <span class="dn">02</span>
-            <h3>Federated Learning &amp; Privacy-Preserving ML</h3>
-            <span class="toggle">+</span>
+        </article>
+        <article class="project">
+          <img src="assets/img/multi-agent-chat.jpg" alt="" loading="lazy">
+          <div class="project-body">
+            <h3>Multi-Agent Chat</h3>
+            <p class="sub">Local assistant with memory</p>
+            <p>A fully local multi-agent assistant with SQLite and ChromaDB semantic memory, multi-GPU RAG, intent-based routing to specialist agents, and answer verification.</p>
+            <div class="links"><a href="https://github.com/ismail102/multi-agent-chat" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
           </div>
-          <div class="dfull" hidden>A central theme of my work is federated learning (FL) and privacy-aware distributed AI. I have designed collaborative FL frameworks that integrate differential privacy to protect sensitive medical data, as well as hierarchical and clustered FL strategies (e.g., SCALE, SAFARI) to improve scalability in heterogeneous environments. My research also applies FL in practical security contexts, such as contraband detection from airport baggage X-rays, demonstrating the value of decentralized intelligence in real-world high-stakes applications. Additionally, I have investigated the integration of blockchain and generative AI with FL to ensure transparency, trust, and adaptability in privacy-critical domains.</div>
-        </div>
-        <div class="domain" data-domain>
-          <div class="domain-head">
-            <span class="dn">03</span>
-            <h3>Social Media, NLP &amp; Generative AI</h3>
-            <span class="toggle">+</span>
+        </article>
+        <article class="project">
+          <div class="ph" style="background: radial-gradient(120% 120% at 20% 10%, #8a5bb5 0%, #6b3f8f 55%, #4a2b63 100%);"><code>Agent-Fence<small>14 attack classes · 8 agents</small></code></div>
+          <div class="project-body">
+            <h3>Agent-Fence</h3>
+            <p class="sub">Agent vulnerability mapping</p>
+            <p>A trust-boundary framework for analyzing attacks across planning, memory, retrieval, tool execution, and delegation in deep-research agents (AAAI 2026 Summer Symposium).</p>
+            <div class="links"><a href="https://supreme-lab.github.io/agentfence/" target="_blank" rel="noopener"><i class="fas fa-globe"></i> Project page</a></div>
           </div>
-          <div class="dfull" hidden>I actively explore natural language processing and generative AI to better understand and safeguard online social environments. My work includes tracking sentiment dynamics, detecting emotions, and building datasets for low-resource languages like Bangla to advance emotion and hate-speech detection. I have addressed identity deception and gender identification in online spaces, proposing solutions to enhance integrity in social networks. At the same time, I leverage LLMs (GPT-4, RAG, multimodal summarization, empathetic AI) for applications such as content filtering, personalized recommendations, and predictive modeling of user evolution. Together, these contributions aim to balance personalization, safety, and fairness in digital platforms.</div>
-        </div>
-        <div class="domain" data-domain>
-          <div class="domain-head">
-            <span class="dn">04</span>
-            <h3>Cybersecurity &amp; Quantum AI for Nuclear Systems</h3>
-            <span class="toggle">+</span>
-          </div>
-          <div class="dfull" hidden>A growing strand of my research applies AI to critical infrastructure security, particularly nuclear power plants. I have contributed to frameworks that integrate quantum cryptography, quantum-inspired federated learning, and large language models to enhance resilience against cyber threats such as DDoS attacks and anomaly intrusions. These works emphasize privacy-aware detection, predictive maintenance using digital twins, and contextually informed monitoring for safe operations. By combining cybersecurity, AI, and quantum technologies, my research advances the development of proactive, intelligent defense mechanisms for next-generation energy systems where reliability and safety are paramount.</div>
-        </div>
+        </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- PRESENTATION -->
-    <section class="block">
-      <div class="section-label">PhD Dissertation Proposal — Presentation</div>
-      <div class="show-wrap">
-        <img id="slideshow-img" alt="Presentation Slides">
-        <div class="show-controls">
-          <button id="btn-prev" class="btn">&#9664; Prev</button>
-          <button id="btn-play" class="btn primary">&#9654; Play</button>
-          <button id="btn-pause" class="btn">&#9646;&#9646; Pause</button>
-          <button id="btn-next" class="btn">Next &#9654;</button>
-        </div>
-        <div class="show-counter"><span id="slide-indicator">Slide 1 / 0</span></div>
-      </div>
-    </section>
+</main>
 
-    <!-- GALLERY -->
-    <section class="block">
-      <div class="section-label">Research Figures &amp; Gallery</div>
-      <div class="show-wrap">
-        <div id="carouselExampleControls" class="carousel slide">
-          <div class="carousel-inner" id="carousel-container"></div>
-          <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
-          <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONFERENCES -->
-    <section class="block">
-      <div class="section-label">Upcoming Conference Deadlines</div>
-      <p style="margin:-8px 0 20px;"><a class="mono" style="font-size:13px;color:var(--accent);" href="https://supreme-lab.github.io/conferences-deadline/" target="_blank" rel="noopener">View full deadline dashboard ↗</a></p>
-      <div class="table-wrap">
-        <table class="conf-table" id="conference-table">
-          <thead><tr><th>Conference</th><th>Cycle</th><th>Submission Deadline</th><th>Location</th></tr></thead>
-          <tbody id="conference-table-body"></tbody>
-        </table>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Bootstrap 5 (carousel) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
-
-  <!-- Shared nav + footer -->
-  <script src="scripts/redesign-nav.js"></script>
-
-  <!-- Data + functionality scripts (unchanged data) -->
-  <script src="scripts/index.js"></script>
-  <script src="scripts/conferences.js"></script>
-  <script src="scripts/updates.js"></script>
-  <script src="scripts/googlescholar.js"></script>
-  <script src="scripts/presentation.js"></script>
-
-  <script>
-    // research-domain accordion
-    document.querySelectorAll('[data-domain]').forEach(function (d) {
-      d.querySelector('.domain-head').addEventListener('click', function () {
-        var open = d.classList.toggle('open');
-        var body = d.querySelector('.dfull');
-        var tog = d.querySelector('.toggle');
-        if (body) body.hidden = !open;
-        if (tog) tog.textContent = open ? '−' : '+';
-      });
-    });
-    // project cards — click to reveal full detail (ignores clicks on source-code links)
-    document.querySelectorAll('[data-project]').forEach(function (p) {
-      p.addEventListener('click', function (e) {
-        if (e.target.closest('a')) return;
-        var open = p.classList.toggle('open');
-        var full = p.querySelector('.project-full');
-        var label = p.querySelector('.project-toggle-row span');
-        if (full) full.hidden = !open;
-        if (label) label.textContent = open ? 'Hide details' : 'View full details';
-      });
-    });
-    // hide loader once pubs render (or after a timeout fallback)
-    document.addEventListener('DOMContentLoaded', function () {
-      var tries = 0;
-      var iv = setInterval(function () {
-        var c = document.getElementById('pubContainer');
-        var l = document.getElementById('loader');
-        if ((c && c.children.length > 0) || ++tries > 12) {
-          if (l) l.classList.add('hidden');
-          clearInterval(iv);
-        }
-      }, 350);
-    });
-  </script>
-
-  <style id="__om-edit-overrides">
-    .home-grid { align-items: stretch; }
-    .home-grid > div:nth-child(2) { display: flex; flex-direction: column; padding: 0 !important; }
-    .updates-box { flex: 1; max-height: none !important; line-height: 1.95 !important; overflow-y: auto; }
-  </style>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <div class="name">Ismail Hossain</div>
+      <div>Ph.D. Candidate, The University of Texas at El Paso · Last updated December 2026</div>
+    </div>
+    <div class="socials">
+      <a href="mailto:ihossain@miners.utep.edu" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      <a href="https://scholar.google.com/citations?user=FexryyIAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a>
+      <a href="https://dblp.org/pid/203/0239.html" target="_blank" rel="noopener" aria-label="DBLP"><i class="ai ai-dblp"></i></a>
+      <a href="https://github.com/ismail102" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://orcid.org/0000-0001-8954-1150" target="_blank" rel="noopener" aria-label="ORCID"><i class="fab fa-orcid"></i></a>
+      <a href="https://www.linkedin.com/in/ismail-hossain-utep/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
 </body>
 </html>

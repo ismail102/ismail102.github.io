@@ -1,0 +1,38 @@
+name: Validate LinkedIn Posts Data
+
+# Runs on every push that touches the data files, and can be triggered manually.
+# Since LinkedIn posts are maintained by running automation/add_post.py locally
+# (no LinkedIn password needed), this workflow just validates the JSON is well-formed.
+
+on:
+  push:
+    paths:
+      - 'data/linkedin-posts.json'
+      - 'data/linkedin-posts.js'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate linkedin-posts.json
+        run: python - <<'EOF'
+import json, sys
+path = "data/linkedin-posts.json"
+try:
+    posts = json.loads(open(path).read())
+except Exception as e:
+    print(f"FAIL: {path} is not valid JSON — {e}")
+    sys.exit(1)
+if not isinstance(posts, list):
+    print(f"FAIL: {path} must contain a JSON array.")
+    sys.exit(1)
+print(f"OK: {path} is valid JSON with {len(posts)} post(s).")
+EOF
