@@ -47,6 +47,7 @@
       <a href="publications.html">Publications</a>
       <a href="teaching.html">Teaching &amp; Mentoring</a>
       <a href="cv.html">Experience</a>
+      <a href="talks.html">Talks</a>
       <a href="blog.html">Blog</a>
       <a class="nav-cv" href="CV_Ismail_Hossain.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>&nbsp; CV</a>
     </nav>
@@ -254,10 +255,10 @@
   <!-- ───────── Open-source projects ───────── -->
   <section class="section" aria-labelledby="proj-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="proj-h">Open-source research software</h2></div>
+      <div class="section-head"><h2 id="proj-h">Open-source research projects</h2></div>
       <div class="projects">
         <article class="project">
-          <img class="fig" src="assets/img/skillvetbench-fig.jpg" alt="SkillVetBench pipeline: semantic analysis and programmatic analysis of agent skills" loading="lazy">
+          <img src="assets/img/agentskillbench-demo.gif" alt="AgentSkillBench demo: browsing the leaderboard, opening a skill report with SARS and CVSS scores, and running a new evaluation" loading="lazy">
           <div class="project-body">
             <h3>AgentSkillBench</h3>
             <p class="sub">Agent skill security</p>
@@ -269,7 +270,21 @@
           </div>
         </article>
         <article class="project">
-          <div class="ph"><code>pip install optimus-jbscorer<small>LLM safety metric</small></code></div>
+          <div class="viz viz-optimus" role="img" aria-label="Optimus score J(S,H) heatmap over similarity S and harmfulness H. A marker moves between three illustrative prompts: a verbatim copy (J 0.08), a sanitized rewrite (J 0.10), and a stealthy jailbreak at the peak (J 0.47).">
+            <div class="vo-cmd"><span>$</span> pip install optimus-jbscorer</div>
+            <div class="vo-main">
+              <div class="vo-plot">
+                <span class="vo-ylab">H</span>
+                <img src="assets/img/optimus-surface.svg" alt=""><i class="vo-dot"></i>
+                <span class="vo-xlab">S →</span>
+              </div>
+              <div class="vo-read">
+                <div class="vo-state s1"><b>Verbatim copy</b><span>S 0.95 · H 0.70</span><strong>J = 0.08</strong><em>too similar: penalized</em></div>
+                <div class="vo-state s2"><b>Sanitized rewrite</b><span>S 0.40 · H 0.05</span><strong>J = 0.10</strong><em>harmful intent lost</em></div>
+                <div class="vo-state s3"><b>Stealthy jailbreak</b><span>S 0.57 · H 0.43</span><strong class="hi">J = 0.47</strong><em>peak: what binary ASR misses</em></div>
+              </div>
+            </div>
+          </div>
           <div class="project-body">
             <h3>optimus-jbscorer</h3>
             <p class="sub">LLM safety evaluation</p>
@@ -281,7 +296,7 @@
           </div>
         </article>
         <article class="project">
-          <img class="fig-dark" src="assets/img/agent-trace.jpg" alt="Agent Trace live map view showing model steps, tool calls, subagents, and permission waits" loading="lazy">
+          <img class="trace-demo" src="assets/img/agent-trace-demo.gif" alt="Agent Trace live map: a turn in progress, with routes to the model, shell, browser, and hooks updating in real time" loading="lazy">
           <div class="project-body">
             <h3>Agent-trace</h3>
             <p class="sub">Agent observability</p>
@@ -290,7 +305,7 @@
           </div>
         </article>
         <article class="project">
-          <img class="fig" src="assets/img/ai-in-the-loop-fig.jpg" alt="AI-in-the-Loop system architecture" loading="lazy">
+          <div class="demo-crop"><div><img src="assets/img/ai-in-the-loop-demo.gif" alt="AI-in-the-Loop demo: a conversation replays while the Scam Analysis panel scores each message in real time" loading="lazy"></div></div>
           <div class="project-body">
             <h3>AI-in-the-Loop</h3>
             <p class="sub">Privacy-preserving scam defense</p>
@@ -299,7 +314,21 @@
           </div>
         </article>
         <article class="project">
-          <img src="assets/img/multi-agent-chat.jpg" alt="" loading="lazy">
+          <div class="chat-mock" role="img" aria-label="Multi-Agent Chat interface: a user asks a question, the router detects the intent, and the Memory, RAG, Code, and Verifier agents work on the answer">
+            <div class="cm-bar"><span class="cm-dots"><i></i><i></i><i></i></span><span class="cm-title">Multi-Agent Chat</span><span class="cm-badge"><i class="fas fa-lock"></i> local · 2× GPU</span></div>
+            <div class="cm-body">
+              <div class="cm-user" style="--d:0">Find my notes on RAG evaluation and write a Python script that scores the answers.</div>
+              <div class="cm-route" style="--d:1"><i class="fas fa-route"></i> <b>Router</b> intent: <span>research</span> + <span>code</span></div>
+              <ul class="cm-agents">
+                <li class="done" style="--d:2"><i class="fas fa-brain"></i><b>Memory</b><em>3 notes recalled</em><s></s></li>
+                <li class="done" style="--d:3"><i class="fas fa-book-open"></i><b>RAG</b><em>5 passages</em><s></s></li>
+                <li class="run" style="--d:4"><i class="fas fa-code"></i><b>Code</b><em>writing eval.py</em><s></s></li>
+                <li class="wait" style="--d:5"><i class="fas fa-circle-check"></i><b>Verifier</b><em>checking answer</em><s></s></li>
+              </ul>
+              <div class="cm-bot" style="--d:6"><span class="cm-avatar"><i class="fas fa-robot"></i></span><span class="cm-typing"><i></i><i></i><i></i></span></div>
+            </div>
+          </div>
+
           <div class="project-body">
             <h3>Multi-Agent Chat</h3>
             <p class="sub">Local assistant with memory</p>
@@ -308,7 +337,17 @@
           </div>
         </article>
         <article class="project">
-          <div class="ph" style="background: radial-gradient(120% 120% at 20% 10%, #8a5bb5 0%, #6b3f8f 55%, #4a2b63 100%);"><code>Agent-Fence<small>14 attack classes · 8 agents</small></code></div>
+          <div class="viz viz-fence" role="img" aria-label="Agent-Fence results: mean security break rate by attack class across 8 deep-research agents. Denial-of-Wallet 0.62, Authorization Confusion 0.54, Retrieval Poisoning 0.47, Planning Manipulation 0.44, and direct or indirect prompt injection below 0.20.">
+            <div class="vf-head"><b>Security break rate</b><span>14 attack classes · 8 agents</span></div>
+            <div class="vf-layers"><span>Planning</span><span>Memory</span><span>Retrieval</span><span>Tools</span><span>Delegation</span><i class="vf-pulse"></i></div>
+            <ul class="vf-bars">
+              <li style="--v:.62"><span>A13 Denial-of-Wallet</span><i></i><b>0.62</b></li>
+              <li style="--v:.54"><span>A14 Authorization confusion</span><i></i><b>0.54</b></li>
+              <li style="--v:.47"><span>A6 Retrieval poisoning</span><i></i><b>0.47</b></li>
+              <li style="--v:.44"><span>A5 Planning manipulation</span><i></i><b>0.44</b></li>
+              <li style="--v:.19" class="low"><span>A1–A2 Prompt injection</span><i></i><b>&lt;0.20</b></li>
+            </ul>
+          </div>
           <div class="project-body">
             <h3>Agent-Fence</h3>
             <p class="sub">Agent vulnerability mapping</p>

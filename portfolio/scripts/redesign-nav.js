@@ -7,6 +7,7 @@
     { name: "Publications", href: "publications.html" },
     { name: "Teaching &amp; Mentoring", href: "teaching.html" },
     { name: "Experience",   href: "cv.html" },
+    { name: "Talks",        href: "talks.html" },
     { name: "Blog",         href: "blog.html" },
   ];
 
